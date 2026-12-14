@@ -15,7 +15,7 @@
 
     # Test-only dependency for the org-based Lisp test suite.
     cl-weave = {
-      url = "github:nerima-lisp/cl-weave/v1.4.0";
+      url = "github:nerima-lisp/cl-weave/v1.7.0";
       flake = false;
     };
 
@@ -74,8 +74,11 @@
     let
       lib = nixpkgs.lib;
 
-      # CI checks x86_64-linux as the supported system.
-      systems = [ "x86_64-linux" ];
+      # CI checks x86_64-linux; aarch64-darwin is declared per R-NIX-004.
+      systems = [
+        "x86_64-linux"
+        "aarch64-darwin"
+      ];
 
       # Bound the test run so a stalled suite fails instead of running forever.
       testTimeout = 1200;
