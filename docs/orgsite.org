@@ -1,0 +1,14 @@
+#+TITLE: cl-cc-type
+#+DESCRIPTION: cl-cc type system — kinds, multiplicity, HM inference, type classes, effects.
+#+SITE_URL: https://nerima-lisp.github.io/cl-cc-type/
+#+REPO_URL: https://github.com/nerima-lisp/cl-cc-type
+
+- [[file:src/index.org][Home]]
+- [[file:src/getting-started.org][Getting Started]]
+- Guide
+  - [[file:src/guide/core-concepts.org][Core Concepts]]
+- Reference
+  - [[file:src/reference/api.org][API]]
+  - [[file:src/reference/glossary.org][Glossary]]
+- Project
+  - [[file:src/project/development.org][Development]]

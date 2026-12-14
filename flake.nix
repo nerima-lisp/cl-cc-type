@@ -35,7 +35,13 @@
     # Pin a release so changes to the upstream default branch cannot change
     # this build without warning.
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.7.4";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.orgsite.follows = "orgsite";
+    };
+
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -61,6 +67,7 @@
       cl-cc-parse,
       cl-cc-bootstrap,
       cl-nix-forge,
+      orgsite,
       paredit-cli,
       treefmt-nix,
     }:
@@ -150,21 +157,16 @@
       # runs cannot drift apart.
       timeoutSeconds = testTimeout;
 
-      # Rooted at the repository, not at ./docs, so the config path is the same
-      # `docs/mkdocs.yml` a contributor types by hand. `mkDocsSite` builds with
-      # `--strict`, so a broken link or a page missing from the nav fails the
-      # build, and `checks.docs` runs it.
+      # Rooted at docs/ because orgsite takes the directory holding its
+      # `orgsite.org` config as the site root. A broken link or a page missing
+      # from the navigation fails the build, and `checks.docs` runs it.
       docs = {
-        root = ./.;
-        fileset = lib.fileset.unions [
-          ./docs/mkdocs.yml
-          ./docs/src
-        ];
-        mkdocsYmlName = "docs/mkdocs.yml";
+        root = ./docs;
+        orgsite = orgsite;
       };
 
       # Keep treefmt Nix-only: YAML formatting would rewrite GitHub Actions'
-      # `on:` key, while formatting Markdown would churn the docs tree.
+      # `on:` key, while formatting Org would churn the docs tree.
       treefmt.evalModule = treefmt-nix.lib.evalModule;
 
       # Granularity lives here, NOT in extra GitHub Actions jobs: `nix flake
@@ -173,7 +175,7 @@
       extraOutputs = ctx: {
         packages = {
           # A sandboxed SB-COVER report. Not part of `checks`:
-          # docs/src/project/development.md documents coverage as a report, not a
+          # docs/src/project/development.org documents coverage as a report, not a
           # ratchet, so it stays a `nix build`-only package rather than a
           # `nix flake check` gate. `.enableCheck` is required, not
           # `ctx.package`: run-tests.lisp needs cl-weave on the registry, and
@@ -188,8 +190,8 @@
           feature-lint = ctx.cl.mkFeatureLintCheck {
             src = ./.;
             featureDefinitions = "nix/feature-dependencies.sexp";
-            glossary = "docs/src/reference/glossary.md";
-            glossaryHeadingPrefix = "## ";
+            glossary = "docs/src/reference/glossary.org";
+            glossaryHeadingPrefix = "* ";
             exportSurface = "t/export-surface.txt";
             mode = "strict";
             legacyInternalRefs = "t/legacy-internal-refs.sexp";

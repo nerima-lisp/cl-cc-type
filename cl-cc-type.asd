@@ -5,7 +5,7 @@
 ;;;; types referenced during constraint collection and type inference
 ;;;; (solver-collect, inference, inference-forms, inference-effects). That is
 ;;;; the only org-internal dependency: cl-cc-type sits at L3/depth 1 in
-;;;; DEPENDENCY_POLICY.md.
+;;;; DEPENDENCY_POLICY.org.
 ;;;;
 ;;;; Both systems live in this one file; there is no separate
 ;;;; cl-cc-type-test.asd. System names are written as STRINGS rather than
