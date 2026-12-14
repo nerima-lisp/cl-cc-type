@@ -2,7 +2,7 @@
 Every symbol below is exported from =cl-cc/type=.
 
 #+begin_note Coverage
-The package exports roughly 800 symbols, and this page documents the entry points in full plus the shape of every other group. Struct constructors, predicates and accessors follow the ASDF =defstruct= convention without exception — =make-type-arrow=, =type-arrow-p=, =type-arrow-domain= — so they are listed by group rather than one by one. Symbols that are not yet written up individually are listed in [[*Groups][Groups]]; the source of truth for the complete export list is =src/package.lisp=.
+The package exports roughly 800 symbols, and this page documents the entry points in full plus the shape of every other group. Struct constructors, predicates and accessors follow the ASDF =defstruct= convention without exception — =make-<struct>=, =<struct>-p=, =<struct>-<slot>= — so they are listed by group rather than one by one. Symbols that are not yet written up individually are listed in [[*Groups][Groups]]; the source of truth for the complete export list is =src/package.lisp=.
 
 #+end_note
 * Parsing and printing

@@ -45,7 +45,7 @@ timeout 1200 sbcl --noinform --script run-tests.lisp
 
 The script exits non-zero when the suite fails, so it works as a gate directly.
 
-If a bare =sbcl --script run-tests.lisp= process sits at (or near) zero CPU time indefinitely on a shared machine, that is a host-level scheduling problem with plain user processes, not this repository: =nix build .#checks.x86_64-linux.default= runs the identical check inside a sandboxed Nix build (owned by the build user, not your login user) and is not subject to whatever is throttling the former. =nix flake check= runs it alongside the formatting and docs checks. =nix log= after a build prints the same =cl-weave= reporter output =run-tests.lisp= would have printed directly.
+If a bare =sbcl --script run-tests.lisp= process sits at (or near) zero CPU time indefinitely on a shared machine, that is a host-level scheduling problem with plain user processes, not this repository: =nix build .#checks.x86_64-linux.default= runs the identical check inside a sandboxed Nix build (owned by the build user, not your login user) and is not subject to whatever is throttling the former. =nix flake check= runs it alongside the formatting and docs checks. =nix log <drv>= after a build prints the same =cl-weave= reporter output =run-tests.lisp= would have printed directly.
 
 * Coverage
 =scripts/run-coverage.lisp= recompiles =src/= under SB-COVER instrumentation and writes an HTML report to =coverage/report/=.
