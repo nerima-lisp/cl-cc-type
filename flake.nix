@@ -19,6 +19,11 @@
       flake = false;
     };
 
+    cl-parser-kit = {
+      url = "github:nerima-lisp/cl-parser-kit/v1.2.0";
+      flake = false;
+    };
+
     # Test-only: inference tests use cl-cc-parse to construct their input ASTs.
     cl-cc-parse = {
       url = "github:nerima-lisp/cl-cc-parse/75d8699835731ec6ca44e15c82ef02601f5100fe";
@@ -66,6 +71,7 @@
       cl-weave,
       cl-cc-parse,
       cl-cc-bootstrap,
+      cl-parser-kit,
       cl-nix-forge,
       orgsite,
       paredit-cli,
@@ -149,6 +155,11 @@
               lispSystem = "cl-cc-bootstrap";
               version = ctx.cl.fromAsdSystem (cl-cc-bootstrap + "/cl-cc-bootstrap.asd");
               src = cl-cc-bootstrap;
+            })
+            (ctx.cl.lispDerivation {
+              lispSystem = "cl-parser-kit";
+              version = ctx.cl.fromAsdSystem (cl-parser-kit + "/cl-parser-kit.asd");
+              src = cl-parser-kit;
             })
           ];
         })

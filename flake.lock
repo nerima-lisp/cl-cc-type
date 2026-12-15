@@ -850,7 +850,7 @@
         "cl-date-kit": "cl-date-kit_3",
         "cl-host-kit": "cl-host-kit_3",
         "cl-nix-forge": "cl-nix-forge_8",
-        "cl-parser-kit": "cl-parser-kit",
+        "cl-parser-kit": "cl-parser-kit_2",
         "cl-regex-kit": "cl-regex-kit",
         "cl-weave": "cl-weave_6",
         "nixpkgs": [
@@ -897,6 +897,23 @@
     "cl-parser-kit": {
       "flake": false,
       "locked": {
+        "lastModified": 1792439236,
+        "narHash": "sha256-FupAIG/OsvJQmdKBdqx37av1PcKwC/9np01SxoCMDUk=",
+        "owner": "nerima-lisp",
+        "repo": "cl-parser-kit",
+        "rev": "aad0f88727940ff3f4e8674943e3faa240206f45",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nerima-lisp",
+        "ref": "v1.2.0",
+        "repo": "cl-parser-kit",
+        "type": "github"
+      }
+    },
+    "cl-parser-kit_2": {
+      "flake": false,
+      "locked": {
         "lastModified": 1785931427,
         "narHash": "sha256-IR8GbJVuSKS8fTcuQezTVlJJ3nU802shk2fdiHszcig=",
         "owner": "nerima-lisp",
@@ -911,7 +928,7 @@
         "type": "github"
       }
     },
-    "cl-parser-kit_2": {
+    "cl-parser-kit_3": {
       "flake": false,
       "locked": {
         "lastModified": 1785931427,
@@ -1389,7 +1406,7 @@
         "cl-json-kit": "cl-json-kit",
         "cl-nix-forge": "cl-nix-forge_2",
         "cl-org-kit": "cl-org-kit_2",
-        "cl-parser-kit": "cl-parser-kit_2",
+        "cl-parser-kit": "cl-parser-kit_3",
         "cl-regex-kit": "cl-regex-kit_2",
         "cl-weave": "cl-weave_8",
         "nixpkgs": [
@@ -1693,6 +1710,7 @@
         "cl-cc-bootstrap": "cl-cc-bootstrap",
         "cl-cc-parse": "cl-cc-parse",
         "cl-nix-forge": "cl-nix-forge",
+        "cl-parser-kit": "cl-parser-kit",
         "cl-weave": "cl-weave",
         "nixpkgs": "nixpkgs",
         "orgsite": "orgsite",
