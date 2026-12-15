@@ -45,10 +45,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Pin the Lisp structure-editing lint tool to v1.3.0 so upstream branch
+    # Pin the Lisp structure-editing lint tool to v1.7.5 so upstream branch
     # changes do not alter the check without warning.
     paredit-cli = {
-      url = "github:nerima-lisp/paredit-cli/v1.3.0";
+      url = "github:nerima-lisp/paredit-cli/v1.7.5";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
